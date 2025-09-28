@@ -38,10 +38,13 @@ public abstract class AbstractRepository<TEntity> : IRepository<TEntity> where T
     public virtual async Task<TEntity?> GetByCodeAsync(Guid code) => 
         await Entity.FirstOrDefaultAsync(e => e.Code == code);
 
-    public virtual async Task AddAsync(TEntity entity)
+    public virtual async Task<int> AddAsync(TEntity entity)
     {
         Entity.Add(entity);
+        
         await DbContext.SaveChangesAsync();
+        
+        return entity.Id;
     }
 
     public virtual async Task UpdateAsync(TEntity entity)

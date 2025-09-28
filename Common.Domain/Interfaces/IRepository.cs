@@ -19,7 +19,7 @@ public interface IRepository<TEntity> where TEntity : BaseEntity
 
     Task<TEntity?> GetByCodeAsync(Guid code);
     
-    Task AddAsync(TEntity entity);
+    Task<int> AddAsync(TEntity entity);
     
     Task UpdateAsync(TEntity entity);
     
