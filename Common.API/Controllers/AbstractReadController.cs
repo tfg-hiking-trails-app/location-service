@@ -7,6 +7,7 @@ using Common.Application.Pagination;
 using Common.Domain.Exceptions;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Primitives;
 
 namespace Common.API.Controllers;
 
@@ -73,4 +74,24 @@ public abstract class AbstractReadController<TDto, TEntityDto, TCreateEntityDto,
             return BadRequest(ex.Message);
         }
     }
+    
+    protected string GetAccessToken()
+    {
+        StringValues authorizations = Request.Headers["Authorization"];
+
+        if (string.IsNullOrEmpty(authorizations))
+            throw new UnauthorizedAccessException("Access token is required");
+
+        string? value = authorizations.FirstOrDefault();
+
+        if (string.IsNullOrEmpty(value))
+            throw new UnauthorizedAccessException("Access token is required");
+        
+        string prefix = "Bearer ";
+
+        return value.StartsWith(prefix)
+            ? value.Substring(prefix.Length)
+            : throw new UnauthorizedAccessException("Access token is required");
+    }
+    
 }
