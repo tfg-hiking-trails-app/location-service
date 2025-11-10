@@ -1,0 +1,67 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationService.API", "LocationService.API\LocationService.API.csproj", "{70839681-3C0E-432C-88DC-FA5982C80727}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationService.Application", "LocationService.Application\LocationService.Application.csproj", "{6EECB324-F044-4B9C-91F9-BDD3B5B6D019}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationService.Domain", "LocationService.Domain\LocationService.Domain.csproj", "{6EFC3660-6F18-43F8-8268-A3384B416B2E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LocationService.Infrastructure", "LocationService.Infrastructure\LocationService.Infrastructure.csproj", "{7E6D519A-80B5-4DFF-904D-BDB184B6BBF8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.API", "..\hiking-trail-common\Common.API\Common.API.csproj", "{3172E711-00ED-4C4E-AEE2-85969F5B33B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Application", "..\hiking-trail-common\Common.Application\Common.Application.csproj", "{9A600324-4120-413D-96EC-4522532D7FD0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Domain", "..\hiking-trail-common\Common.Domain\Common.Domain.csproj", "{EF9C7DAE-5470-4F5F-9C66-12734C1D2FDC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common.Infrastructure", "..\hiking-trail-common\Common.Infrastructure\Common.Infrastructure.csproj", "{69C45636-9701-46DD-B90F-7A70BB7DD97E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{70839681-3C0E-432C-88DC-FA5982C80727}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70839681-3C0E-432C-88DC-FA5982C80727}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70839681-3C0E-432C-88DC-FA5982C80727}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70839681-3C0E-432C-88DC-FA5982C80727}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EECB324-F044-4B9C-91F9-BDD3B5B6D019}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EECB324-F044-4B9C-91F9-BDD3B5B6D019}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EECB324-F044-4B9C-91F9-BDD3B5B6D019}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EECB324-F044-4B9C-91F9-BDD3B5B6D019}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6EFC3660-6F18-43F8-8268-A3384B416B2E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6EFC3660-6F18-43F8-8268-A3384B416B2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6EFC3660-6F18-43F8-8268-A3384B416B2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6EFC3660-6F18-43F8-8268-A3384B416B2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7E6D519A-80B5-4DFF-904D-BDB184B6BBF8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7E6D519A-80B5-4DFF-904D-BDB184B6BBF8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7E6D519A-80B5-4DFF-904D-BDB184B6BBF8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7E6D519A-80B5-4DFF-904D-BDB184B6BBF8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3172E711-00ED-4C4E-AEE2-85969F5B33B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3172E711-00ED-4C4E-AEE2-85969F5B33B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3172E711-00ED-4C4E-AEE2-85969F5B33B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3172E711-00ED-4C4E-AEE2-85969F5B33B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A600324-4120-413D-96EC-4522532D7FD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A600324-4120-413D-96EC-4522532D7FD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A600324-4120-413D-96EC-4522532D7FD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A600324-4120-413D-96EC-4522532D7FD0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF9C7DAE-5470-4F5F-9C66-12734C1D2FDC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF9C7DAE-5470-4F5F-9C66-12734C1D2FDC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF9C7DAE-5470-4F5F-9C66-12734C1D2FDC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF9C7DAE-5470-4F5F-9C66-12734C1D2FDC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69C45636-9701-46DD-B90F-7A70BB7DD97E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69C45636-9701-46DD-B90F-7A70BB7DD97E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69C45636-9701-46DD-B90F-7A70BB7DD97E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69C45636-9701-46DD-B90F-7A70BB7DD97E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {14CD9638-A106-40AA-8BCC-B042B149B687}
+	EndGlobalSection
+EndGlobal
