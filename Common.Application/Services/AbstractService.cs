@@ -73,7 +73,7 @@ public abstract class AbstractService<TEntity, TEntityDto, TCreateEntityDto, TUp
 
     public virtual async Task<Guid> UpdateAsync(Guid code, TUpdateEntityDto updateEntityDto)
     {
-        TEntity entity = await GetEntity(code);
+        TEntity entity = await GetEntityAsync(code);
 
         Mapper.Map(updateEntityDto, entity);
         
@@ -84,14 +84,27 @@ public abstract class AbstractService<TEntity, TEntityDto, TCreateEntityDto, TUp
 
     public virtual async Task DeleteAsync(Guid code)
     {
-        TEntity entity = await GetEntity(code);
+        TEntity entity = await GetEntityAsync(code);
 
         await Repository.DeleteAsync(entity);
     }
     
     protected abstract void CheckDataValidity(TCreateEntityDto createEntityDto);
     
-    protected async Task<TEntity> GetEntity(Guid code)
+    protected TEntity GetEntity(Guid code)
+    {
+        if (code == Guid.Empty)
+            throw new ArgumentNullException(nameof(code));
+        
+        TEntity? entity = Repository.GetByCode(code);
+        
+        if (entity is null)
+            throw new NotFoundEntityException(typeof(TEntity).Name, code);
+        
+        return entity;
+    }
+    
+    protected async Task<TEntity> GetEntityAsync(Guid code)
     {
         if (code == Guid.Empty)
             throw new ArgumentNullException(nameof(code));
