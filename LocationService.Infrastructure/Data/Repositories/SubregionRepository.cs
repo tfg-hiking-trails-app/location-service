@@ -1,0 +1,74 @@
+﻿using Common.Application.Extensions;
+using Common.Domain.Filter;
+using Common.Domain.Interfaces;
+using Common.Infrastructure.Data.Repositories;
+using LocationService.Domain.Entities;
+using LocationService.Domain.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
+namespace LocationService.Infrastructure.Data.Repositories;
+
+public class SubregionRepository : AbstractRepository<Subregion>, ISubregionRepository
+{
+    public SubregionRepository(LocationServiceDbContext dbContext) : base(dbContext)
+    {
+    }
+    
+    public override IEnumerable<Subregion> GetAll()
+    {
+        return Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .ToList();
+    }
+
+    public override async Task<IEnumerable<Subregion>> GetAllAsync()
+    {
+        return await Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .ToListAsync();    }
+    
+    public override async Task<IPaged<Subregion>> GetPagedAsync(
+        FilterData filter, 
+        CancellationToken cancellationToken)
+    {
+        return await Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .ToPageAsync(filter, cancellationToken);
+    }
+
+    public override Subregion? Get(int id)
+    {
+        return Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .FirstOrDefault(a => a.Id == id);
+    }
+
+    public override async Task<Subregion?> GetAsync(int id)
+    {
+        return await Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .FirstOrDefaultAsync(a => a.Id == id);
+    }
+
+    public override Subregion? GetByCode(Guid code)
+    {
+        return Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .FirstOrDefault(a => a.Code == code);
+    }
+
+    public override async Task<Subregion?> GetByCodeAsync(Guid code)
+    {
+        return await Entity
+            .Include(a => a.Region)
+            .Include(a => a.Countries)
+            .FirstOrDefaultAsync(a => a.Code == code);
+    }
+    
+}
